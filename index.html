@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy Birthday 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#C8A2FF,#E6D6FF);
+color:#fff;
+overflow-x:hidden;
+position:relative;
+}
+
+.screen{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+position:relative;
+}
+
+.hidden{display:none}
+
+.title{
+font-family:Pacifico,cursive;
+font-size:34px;
+display:flex;
+gap:10px;
+white-space:nowrap;
+animation:fadeDown 1.5s ease;
+text-align:center;
+}
+
+.subtitle{
+margin-top:10px;
+font-size:16px;
+opacity:0;
+animation:fadeUp 2s ease forwards;
+animation-delay:1s;
+}
+
+.btn{
+margin-top:15px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+background:#fff;
+color:#ff4d6d;
+}
+
+.menu{
+margin-top:25px;
+width:100%;
+max-width:320px;
+}
+.menu button{
+width:100%;
+margin:10px 0;
+padding:15px;
+border:none;
+border-radius:25px;
+font-size:16px;
+font-weight:600;
+background:#fff;
+color:#ff4d6d;
+}
+
+/* SPECIAL GALLERY PAGE - WITH MOVING STICKERS */
+#special {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+/* Moving Stickers Background - CHAOTIC MOVEMENT */
+.sticker-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 28px; /* Bade stickers */
+    opacity: 0.7;
+    filter: drop-shadow(0 8px 15px rgba(0,0,0,0.3));
+    will-change: transform;
+    /* Initial positions randomly set by JavaScript */
+}
+
+/* Gallery content should be above stickers */
+#special .title,
+#special .gallery,
+#special .btn {
+    position: relative;
+    z-index: 2;
+}
+
+/* SPECIAL GALLERY - EXACT FRAME DESIGN LIKE YOUR PHOTO */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    max-width: 320px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Base style for all gallery images */
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* PHOTO 1 - CIRCLE FRAME (sp1.jpg) */
+.gallery img:nth-child(1) {
+    border-radius: 50%;
+    border: 5px solid #FF69B4;
+    outline: 3px solid #FFD700;
+    outline-offset: 3px;
+    background: linear-gradient(135deg, #FF69B4, #FFD700);
+    padding: 5px;
+}
+
+/* PHOTO 2 - SQUARE WITH DOUBLE BORDER (sp2.jpg) */
+.gallery img:nth-child(2) {
+    border-radius: 15px;
+    border: 6px solid #8A2BE2;
+    outline: 3px dashed #FF4500;
+    outline-offset: 2px;
+    background: #8A2BE2;
+    padding: 4px;
+}
+
+/* PHOTO 3 - ROUNDED WITH GOLDEN BORDER (sp3.jpg) */
+.gallery img:nth-child(3) {
+    border-radius: 25px;
+    border: 5px solid #FF8C00;
+    outline: 4px double #FFD700;
+    outline-offset: 3px;
+    background: linear-gradient(45deg, #FF8C00, #FFD700);
+    padding: 5px;
+}
+
+/* PHOTO 4 - SQUARE WITH PINK SHADOW FRAME (sp4.jpg) */
+.gallery img:nth-child(4) {
+    border-radius: 10px;
+    border: 7px solid #FF1493;
+    box-shadow: 0 0 0 4px #FFD700, 0 10px 20px rgba(0,0,0,0.3);
+    background: #FF1493;
+    padding: 3px;
+}
+
+/* PHOTO 5 - CIRCLE WITH PURPLE THEME (sp5.jpg) */
+.gallery img:nth-child(5) {
+    border-radius: 50%;
+    border: 6px solid #9400D3;
+    outline: 4px solid #FFB6C1;
+    outline-offset: 2px;
+    background: radial-gradient(circle, #9400D3, #FFB6C1);
+    padding: 6px;
+}
+
+/* PHOTO 6 - HEART SHAPE APPROXIMATE (sp6.jpg) */
+.gallery img:nth-child(6) {
+    border-radius: 40% 40% 20% 20%;
+    border: 5px solid #DC143C;
+    outline: 3px dotted #FFD700;
+    outline-offset: 4px;
+    background: #DC143C;
+    padding: 5px;
+}
+
+/* PHOTO 7 - STAR SHAPE APPROXIMATE (sp7.jpg) */
+.gallery img:nth-child(7) {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    border: 6px solid #FF4500;
+    outline: 4px ridge #FFD700;
+    outline-offset: 3px;
+    background: linear-gradient(45deg, #FF4500, #FFD700);
+    padding: 5px;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+/* ZOOMED PHOTO OVERLAY - NO HINT TEXT */
+.zoomOverlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.95);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:9999;
+touch-action:none;
+}
+
+.zoomedImg{
+max-width:90%;
+max-height:90%;
+object-fit:contain;
+transition: transform 0.1s ease;
+transform-origin: center center;
+will-change: transform;
+cursor: grab;
+user-select:none;
+-webkit-user-select:none;
+border-radius:10px;
+}
+
+.zoomedImg:active{
+cursor: grabbing;
+}
+
+/* Close button */
+.closeBtn{
+position:absolute;
+top:20px;
+right:20px;
+width:50px;
+height:50px;
+font-size:30px;
+cursor:pointer;
+background:#ff4d6d;
+border:none;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+font-weight:bold;
+z-index:100000;
+border:3px solid white;
+box-shadow:0 4px 15px rgba(0,0,0,0.5);
+pointer-events:auto;
+}
+
+.closeBtn:hover{
+background:#ff3355;
+transform:scale(1.1);
+}
+
+.closeBtn:active{
+transform:scale(0.9);
+}
+
+/* ========== FIXED SONGS SECTION ========== */
+#songs {
+    padding-bottom: 100px;
+    position: relative;
+    min-height: 100vh;
+}
+
+.songTitleContainer {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* Song list container */
+.songs-list {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding-bottom: 20px;
+}
+
+/* Individual song item */
+.song {
+    background: rgba(255,255,255,.2);
+    padding: 12px 20px;
+    margin: 8px 0;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 320px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 10;
+}
+
+.song:hover {
+    background: rgba(255,255,255,.3);
+    transform: scale(1.02);
+    border-color: #ff4d6d;
+}
+
+.song:active {
+    transform: scale(0.98);
+}
+
+/* Back button for songs */
+.songBackBtn {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #fff;
+    color: #ff4d6d;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+/* Player - FIXED: No image initially */
+.player {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px;
+    background: rgba(0,0,0,0.8);
+    border-radius: 15px;
+    width: 90%;
+    max-width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+}
+
+/* Initially hidden image - will show only when song plays */
+.player img {
+    width: 70px;
+    height: 70px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    object-fit: cover;
+    border: 2px solid #ff4d6d;
+    display: block; /* Will be visible when src is set */
+}
+
+/* Placeholder when no image - but we keep it hidden */
+.player img[src=""], 
+.player img:not([src]) {
+    opacity: 0;
+    visibility: hidden;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+#songName {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: white;
+    min-height: 20px;
+}
+
+.playBtn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 150px;
+}
+
+.playBtn:hover {
+    background: #ff3355;
+    transform: scale(1.05);
+}
+
+.playBtn:active {
+    transform: scale(0.95);
+}
+/* ========== END FIXED SONGS SECTION ========== */
+
+/* CAKE BALLOONS */
+.balloon{
+position:absolute;
+font-size:28px;
+animation:float 5s linear infinite;
+}
+
+@keyframes fadeDown{
+from{opacity:0;transform:translateY(-40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(40px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+0%{transform:translateY(0) translateX(0);}
+25%{transform:translateY(-40px) translateX(10px);}
+50%{transform:translateY(-80px) translateX(-10px);}
+75%{transform:translateY(-40px) translateX(10px);}
+100%{transform:translateY(0) translateX(0);}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="bg-music.mp3" type="audio/mpeg">
+</audio>
+<audio id="songPlayer"></audio>
+<audio id="fireworksSound">
+<source src="fireworks.mp3" type="audio/mpeg">
+</audio>
+
+<div class="screen" id="start">
+  <div class="title">🎉 Happy Birthday 🎉</div>
+  <div class="subtitle">Happiest Birthday My Special Person! 🎉
+Wishing you a day filled with happiness, smiles, and positive moments.
+May this year bring you success, peace, and everything good you deserve.
+Stay happy and keep shining always ✨ ✨</div>
+  <button class="btn" onclick="goHome()">✨ Let's Go ✨</button>
+</div>
+
+<div class="screen hidden" id="home">
+  <div class="title">🎂 This Is Special 4u 🎂</div>
+  <div class="menu">
+    <button onclick="openPage('special')">📸 My Special One</button>
+    <button onclick="openPage('letter')">💌 My Letter</button>
+    <button onclick="openPage('cake')">🎂 Cut Your Cake</button>
+    <button onclick="openPage('songs')">🎵 My Fav Songs For You</button>
+  </div>
+</div>
+
+<div class="screen hidden" id="special">
+  <!-- Moving Stickers Background - 30 stickers with chaotic movement (10 extra) -->
+  <div class="sticker-bg" id="stickerBg">
+    <!-- Stickers will be added by JavaScript -->
+  </div>
+
+  <div class="title">💖 My Special One 💖</div>
+  <div class="gallery">
+    <img src="sp1.jpg" onclick="zoomPhoto(this)">
+    <img src="sp2.jpg" onclick="zoomPhoto(this)">
+    <img src="sp3.jpg" onclick="zoomPhoto(this)">
+    <img src="sp4.jpg" onclick="zoomPhoto(this)">
+    <img src="sp5.jpg" onclick="zoomPhoto(this)">
+    <img src="sp6.jpg" onclick="zoomPhoto(this)">
+    <img src="sp7.jpg" onclick="zoomPhoto(this)">
+  </div>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<div class="screen hidden" id="letter">
+  <div class="title">💌 My Letter 💌</div>
+  <p style="max-width:320px">
+    Hey, just wanted to tell you that your energy and laughter make every moment brighter. I hope this year brings you countless smiles, fun adventures, and little surprises that make you happiest 💖  
+    Happy Birthday 🎂✨
+  </p>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<div class="screen hidden" id="cake">
+  <div class="title" id="cakeTitle" style="font-size:24px;white-space:normal;">🎂 Double Tap to Cut Your Cake 🎂</div>
+  <img src="cake.png" width="250" id="cakeImg" ondblclick="cutCake()">
+  <p id="doubleTapText">👇 Double Tap 👇</p>
+  <button class="btn" onclick="back()">⬅ Back</button>
+</div>
+
+<div class="screen hidden" id="songs">
+  <div class="songTitleContainer">
+    <div class="title">🎵 For You 🎵</div>
+  </div>
+  <button class="songBackBtn" onclick="back()">⬅ Back</button>
+  
+  <!-- Song list - properly clickable -->
+  <div class="songs-list">
+    <div class="song" onclick="openSong('song1.mp3','song1.png','Song 1')">❤️ Song 1</div>
+    <div class="song" onclick="openSong('song2.mp3','song2.png','Song 2')">❤️ Song 2</div>
+    <div class="song" onclick="openSong('song3.mp3','song3.png','Song 3')">❤️ Song 3</div>
+    <div class="song" onclick="openSong('song4.mp3','song4.png','Song 4')">❤️ Song 4</div>
+    <div class="song" onclick="openSong('song5.mp3','song5.png','Song 5')">❤️ Song 5</div>
+  </div>
+
+  <!-- Player - appears when song clicked, initially no image -->
+  <div class="player hidden" id="playerBox">
+    <img id="songImg" src="" alt="song cover">
+    <div id="songName"></div>
+    <button class="playBtn" onclick="togglePlay()">▶ Play</button>
+  </div>
+</div>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const songPlayer = document.getElementById("songPlayer");
+const playerBox = document.getElementById("playerBox");
+const songImg = document.getElementById("songImg");
+const songName = document.getElementById("songName");
+const fireworksSound = document.getElementById("fireworksSound");
+const cakeImg = document.getElementById("cakeImg");
+const cakeTitle = document.getElementById("cakeTitle");
+const doubleTapText = document.getElementById("doubleTapText");
+
+let fireworksPlayed = false;
+let stickerInterval;
+let stickers = [];
+
+window.onload = () => {
+  bgMusic.volume = 0.5;
+
+  // Cake balloons
+  const cakeScreen = document.getElementById("cake");
+  const emojis = ["🎈","🎉","🎈","🎈","🎂"];
+  for(let i=0;i<15;i++){
+    let b = document.createElement("div");
+    b.classList.add("balloon");
+    b.style.left = Math.random()*90+"%";
+    b.style.top = Math.random()*60+"%";
+    b.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+    cakeScreen.appendChild(b);
+  }
+  
+  // Initialize stickers for special page
+  initStickers();
+};
+
+/* Initialize stickers with chaotic movement - NOW 30 STICKERS */
+function initStickers() {
+  const stickerBg = document.getElementById('stickerBg');
+  if (!stickerBg) return;
+  
+  // Clear any existing stickers
+  stickerBg.innerHTML = '';
+  stickers = [];
+  
+  // Sticker emojis - more variety for 30 stickers
+  const stickerEmojis = [
+    '🌸', '✨', '💫', '🌟', '💖', '🎈', '💕', '💗', '🌺', '🌼',
+    '⭐', '🦋', '🌈', '🍀', '🌻', '🐼', '🐨', '🦊', '🐧', '🐬',
+    '🌷', '🌹', '🥀', '🌿', '🍃', '🍂', '🍁', '🌵', '🐝', '🦄'
+  ];
+  
+  // Create 30 stickers with random initial positions (10 extra)
+  for (let i = 0; i < 30; i++) {
+    const sticker = document.createElement('div');
+    sticker.className = 'sticker';
+    sticker.innerText = stickerEmojis[i % stickerEmojis.length];
+    
+    // Random initial position (0-90% to stay within screen)
+    const left = Math.random() * 90;
+    const top = Math.random() * 90;
+    
+    sticker.style.left = left + '%';
+    sticker.style.top = top + '%';
+    
+    // Store velocity for movement
+    sticker.dataset.vx = (Math.random() - 0.5) * 0.8; // Horizontal speed
+    sticker.dataset.vy = (Math.random() - 0.5) * 0.8; // Vertical speed
+    sticker.dataset.rot = Math.random() * 360; // Rotation
+    sticker.dataset.rotSpeed = (Math.random() - 0.5) * 2; // Rotation speed
+    
+    stickerBg.appendChild(sticker);
+    stickers.push(sticker);
+  }
+  
+  // Start animation loop
+  if (stickerInterval) clearInterval(stickerInterval);
+  stickerInterval = setInterval(moveStickers, 50); // 20fps for smooth movement
+}
+
+/* Move stickers chaotically - faster speed */
+function moveStickers() {
+  const screen = document.getElementById('special');
+  if (!screen || screen.classList.contains('hidden')) return;
+  
+  for (let i = 0; i < stickers.length; i++) {
+    const s = stickers[i];
+    
+    // Get current position (as percentage)
+    let left = parseFloat(s.style.left) || 0;
+    let top = parseFloat(s.style.top) || 0;
+    
+    // Get velocity
+    let vx = parseFloat(s.dataset.vx);
+    let vy = parseFloat(s.dataset.vy);
+    let rot = parseFloat(s.dataset.rot) || 0;
+    let rotSpeed = parseFloat(s.dataset.rotSpeed) || 0;
+    
+    // Update position with FASTER speed
+    left += vx * 1.5; // Speed multiplier
+    top += vy * 1.5;
+    
+    // Update rotation
+    rot += rotSpeed;
+    s.style.transform = `rotate(${rot}deg)`;
+    s.dataset.rot = rot;
+    
+    // Bounce off walls with random angle change
+    if (left < 0 || left > 90) {
+      vx = -vx * (0.9 + Math.random() * 0.2); // Reverse with variation
+      left = Math.max(0, Math.min(90, left));
+      // Random rotation change on bounce
+      rotSpeed = (Math.random() - 0.5) * 3;
+    }
+    
+    if (top < 0 || top > 90) {
+      vy = -vy * (0.9 + Math.random() * 0.2); // Reverse with variation
+      top = Math.max(0, Math.min(90, top));
+      // Random rotation change on bounce
+      rotSpeed = (Math.random() - 0.5) * 3;
+    }
+    
+    // Randomly change direction sometimes (more chaotic)
+    if (Math.random() < 0.02) { // 2% chance per frame
+      vx += (Math.random() - 0.5) * 0.3;
+      vy += (Math.random() - 0.5) * 0.3;
+      rotSpeed += (Math.random() - 0.5) * 1;
+      
+      // Limit speeds to prevent going too fast
+      vx = Math.max(-1.2, Math.min(1.2, vx));
+      vy = Math.max(-1.2, Math.min(1.2, vy));
+      rotSpeed = Math.max(-3, Math.min(3, rotSpeed));
+    }
+    
+    // COLLISION DETECTION - stickers takrayenge
+    for (let j = i + 1; j < stickers.length; j++) {
+      const s2 = stickers[j];
+      
+      let left2 = parseFloat(s2.style.left) || 0;
+      let top2 = parseFloat(s2.style.top) || 0;
+      
+      // Calculate distance between stickers (in percentage units)
+      const dx = left - left2;
+      const dy = top - top2;
+      const distance = Math.sqrt(dx*dx + dy*dy);
+      
+      // If too close (collision)
+      if (distance < 5) {
+        // Swap velocities for bouncing effect
+        const tempVx = vx;
+        const tempVy = vy;
+        vx = parseFloat(s2.dataset.vx) * (0.8 + Math.random() * 0.4);
+        vy = parseFloat(s2.dataset.vy) * (0.8 + Math.random() * 0.4);
+        s2.dataset.vx = tempVx * (0.8 + Math.random() * 0.4);
+        s2.dataset.vy = tempVy * (0.8 + Math.random() * 0.4);
+        
+        // Push apart
+        if (distance > 0) {
+          const overlap = 5 - distance;
+          const angle = Math.atan2(dy, dx);
+          left += Math.cos(angle) * overlap / 2;
+          top += Math.sin(angle) * overlap / 2;
+          left2 -= Math.cos(angle) * overlap / 2;
+          top2 -= Math.sin(angle) * overlap / 2;
+        }
+        
+        // Rotate on collision
+        rotSpeed = (Math.random() - 0.5) * 4;
+        s2.dataset.rotSpeed = (Math.random() - 0.5) * 4;
+        
+        // Update second sticker position
+        s2.style.left = Math.max(0, Math.min(90, left2)) + '%';
+        s2.style.top = Math.max(0, Math.min(90, top2)) + '%';
+      }
+    }
+    
+    // Save updated velocity
+    s.dataset.vx = vx;
+    s.dataset.vy = vy;
+    s.dataset.rotSpeed = rotSpeed;
+    
+    // Apply new position
+    s.style.left = Math.max(0, Math.min(90, left)) + '%';
+    s.style.top = Math.max(0, Math.min(90, top)) + '%';
+  }
+}
+
+/* MINIMIZE / RESUME */
+document.addEventListener("visibilitychange", () => {
+  if(document.hidden){
+    bgMusic.pause();
+    fireworksSound.pause();
+    songPlayer.pause();
+  } else {
+    bgMusic.play().catch(()=>{});
+    // Restart stickers if needed
+    if (stickerInterval) {
+      clearInterval(stickerInterval);
+      stickerInterval = setInterval(moveStickers, 50);
+    }
+  }
+});
+
+/* LET'S GO */
+function goHome(){
+  document.getElementById("start").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  bgMusic.play().catch(()=>{});
+}
+
+function openPage(id){
+  document.querySelectorAll(".screen").forEach(e=>e.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+  
+  // Restart stickers when special page opens
+  if (id === 'special') {
+    if (stickerInterval) clearInterval(stickerInterval);
+    stickerInterval = setInterval(moveStickers, 50);
+  }
+}
+
+/* BACK */
+function back(){
+  fireworksSound.pause();
+  fireworksSound.currentTime = 0;
+
+  songPlayer.pause();
+  playerBox.classList.add("hidden");
+
+  document.querySelectorAll(".screen").forEach(e=>e.classList.add("hidden"));
+  document.getElementById("home").classList.remove("hidden");
+
+  bgMusic.play().catch(()=>{});
+  
+  // Clear stickers interval when leaving special page
+  if (stickerInterval) {
+    clearInterval(stickerInterval);
+    stickerInterval = null;
+  }
+}
+
+/* CAKE CUT */
+function cutCake(){
+  cakeImg.src='cakecut.png';
+  cakeTitle.innerText="🎉 Happy Birthday To You ✨❤️";
+  doubleTapText.style.display="none";
+
+  if(!fireworksPlayed){
+    bgMusic.pause();
+    fireworksSound.currentTime = 0;
+    fireworksSound.play().catch(()=>{});
+    fireworksPlayed = true;
+
+    fireworksSound.onended = ()=>{
+      bgMusic.play().catch(()=>{});
+    };
+  }
+}
+
+/* SONGS - FIXED: Image only appears when song plays */
+function openSong(song, img, name){
+  // Pause background music
+  bgMusic.pause();
+  
+  // Set song source
+  songPlayer.src = song;
+  
+  // Set image and name - image will now appear
+  songImg.src = img;
+  songName.innerText = name;
+  
+  // Show player
+  playerBox.classList.remove("hidden");
+  
+  // Play song
+  songPlayer.play().catch(()=>{});
+  
+  // Update play button text
+  document.querySelector('.playBtn').innerHTML = '⏸ Pause';
+}
+
+function togglePlay(){
+  if(songPlayer.paused){
+    songPlayer.play();
+    document.querySelector('.playBtn').innerHTML = '⏸ Pause';
+  } else {
+    songPlayer.pause();
+    document.querySelector('.playBtn').innerHTML = '▶ Play';
+  }
+}
+
+/* ZOOM PHOTO - WORKING WITHOUT HINT TEXT */
+function zoomPhoto(img) {
+  let existingOverlay = document.querySelector('.zoomOverlay');
+  if(existingOverlay) {
+    existingOverlay.remove();
+  }
+  
+  const overlay = document.createElement("div");
+  overlay.className = "zoomOverlay";
+  
+  const closeBtn = document.createElement("button");
+  closeBtn.innerHTML = "✕";
+  closeBtn.className = "closeBtn";
+  
+  closeBtn.onclick = function(e) {
+    e.stopPropagation();
+    if(overlay && overlay.parentNode) {
+      overlay.parentNode.removeChild(overlay);
+    }
+    return false;
+  };
+  
+  const zoomedImg = document.createElement("img");
+  zoomedImg.src = img.src;
+  zoomedImg.className = "zoomedImg";
+  
+  overlay.appendChild(zoomedImg);
+  overlay.appendChild(closeBtn);
+  document.body.appendChild(overlay);
+  
+  overlay.addEventListener('click', function(e) {
+    if(e.target === overlay) {
+      overlay.remove();
+    }
+  });
+  
+  // Pinch zoom
+  let scale = 1;
+  let initialDistance = 0;
+  
+  overlay.addEventListener('touchstart', (e) => {
+    if(e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      initialDistance = Math.sqrt(dx*dx + dy*dy);
+    }
+  }, {passive: false});
+  
+  overlay.addEventListener('touchmove', (e) => {
+    if(e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const currentDistance = Math.sqrt(dx*dx + dy*dy);
+      
+      if(initialDistance > 0) {
+        scale = currentDistance / initialDistance;
+        scale = Math.min(Math.max(scale, 1), 3);
+        zoomedImg.style.transform = `scale(${scale})`;
+      }
+    }
+  }, {passive: false});
+  
+  overlay.addEventListener('touchend', (e) => {
+    if(e.touches.length < 2) {
+      scale = 1;
+      zoomedImg.style.transform = 'scale(1)';
+      initialDistance = 0;
+    }
+  });
+}
+
+// Clean up on page hide
+window.addEventListener('beforeunload', () => {
+  if (stickerInterval) {
+    clearInterval(stickerInterval);
+  }
+});
+</script>
+</body>
+</html>
